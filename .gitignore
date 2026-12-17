@@ -1,0 +1,7 @@
+_dl/
+ids.txt
+
+edit/.transcode-cache/
+edit/.thumbnails/
+edit/.waveform-cache/
+edit/.hyperframes/

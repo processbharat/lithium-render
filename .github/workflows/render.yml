@@ -1,0 +1,32 @@
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      clips:
+        description: 'JSON list of clip ids'
+        default: '["S003","S064","S127","S152","S159","S178"]'
+jobs:
+  clips:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        c: ${{ fromJSON(inputs.clips) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: render
+        run: |
+          mkdir -p out
+          npx -y hyperframes@0.9.69 render "clips/${{ matrix.c }}" -o "$PWD/out/${{ matrix.c }}.mp4" --quality delivery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.c }}
+          path: out/*.mp4
+          compression-level: 0
+          retention-days: 7
