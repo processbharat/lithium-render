@@ -1,0 +1,17 @@
+<template>
+<style>
+@font-face{font-family:Montserrat;src:url(assets/fonts/Montserrat.ttf);font-weight:100 900}
+#root{position:absolute;inset:0;width:100%;height:100%}
+.ltag{position:absolute;left:110px;bottom:150px}
+.ltag span{display:inline-block;background:#0b0b0b;color:#fff;font:800 38px Montserrat;letter-spacing:.05em;padding:14px 26px;border-left:10px solid #ffd23f;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+</style>
+<div id="root" data-composition-id="labels" data-width="1920" data-height="1080">
+<div id="labS014" class="clip ltag" data-start="78.86" data-duration="5.42" data-track-index="5"><span id="labS014i">1800 · THE FIRST BATTERY</span></div>
+<div id="labS047" class="clip ltag" data-start="341.29" data-duration="6.99" data-track-index="5"><span id="labS047i">LEAD SULPHATE STAYS ON THE PLATE</span></div>
+</div>
+<script>
+(function(){const tl=gsap.timeline({paused:true});
+document.querySelectorAll('.ltag').forEach(el=>{const s=parseFloat(el.dataset.start);tl.fromTo('#'+el.id+'i',{opacity:0,x:-40},{opacity:1,x:0,duration:.5,ease:'power3.out'},s);});
+window.__timelines=window.__timelines||{};window.__timelines["labels"]=tl;})();
+</script>
+</template>

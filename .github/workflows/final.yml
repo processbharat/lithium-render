@@ -1,0 +1,72 @@
+name: final
+on:
+  workflow_dispatch:
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      parts: ${{ steps.p.outputs.parts }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: parts.json
+      - id: p
+        run: echo "parts=$(cat parts.json)" >> "$GITHUB_OUTPUT"
+  part:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        p: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: edit
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - name: render part ${{ matrix.p.i }}
+        run: |
+          mkdir -p out
+          npx -y hyperframes@0.9.69 render edit -c part_${{ matrix.p.i }}.html --start ${{ matrix.p.s }} --end ${{ matrix.p.e }} -o "$PWD/out/part_${{ matrix.p.i }}.mp4" --quality delivery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: part_${{ matrix.p.i }}
+          path: out/*.mp4
+          compression-level: 0
+          retention-days: 7
+  assemble:
+    needs: part
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            master_audio.m4a
+            p_badge.png
+      - name: ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: part_*
+          path: parts
+          merge-multiple: true
+      - name: join parts + P badge over the Flow watermark + final audio
+        run: |
+          ls -la parts
+          for f in $(ls parts/part_*.mp4 | sort); do echo "file '$PWD/$f'" >> list.txt; done
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -i p_badge.png -i master_audio.m4a \
+            -filter_complex "[1:v]scale=80:80:flags=lanczos[l];[0:v][l]overlay=1700:860:format=auto[v]" \
+            -map "[v]" -map 2:a:0 -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -c:a copy -shortest -movflags +faststart lithium_final.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 lithium_final.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: lithium_final
+          path: lithium_final.mp4
+          compression-level: 0
+          retention-days: 14

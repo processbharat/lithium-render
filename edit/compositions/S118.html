@@ -1,0 +1,50 @@
+<template>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+#root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;font-family:Montserrat;color:#fff;
+ background:radial-gradient(ellipse at 30% 25%,#1d2a3c 0%,#0c121b 45%,#05070a 100%)}
+.bgg{position:absolute;inset:-60px;background:
+ radial-gradient(circle at 78% 70%,rgba(255,210,63,.10),transparent 42%),
+ radial-gradient(circle at 18% 80%,rgba(80,140,220,.12),transparent 45%);}
+.gridl{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:96px 96px}
+.sweep{position:absolute;top:-200px;left:-900px;width:600px;height:1500px;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay}
+.src{position:absolute;right:36px;bottom:30px;background:rgba(0,0,0,.55);color:#ddd;font:500 17px Inter;padding:4px 10px;letter-spacing:.04em}
+.tag{display:inline-block;background:#0d0d0d;color:#fff;font:700 34px Montserrat;letter-spacing:.08em;padding:10px 22px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 12px 30px rgba(0,0,0,.5)}
+.tag.y{background:#ffd23f;color:#111;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tag.r{background:#d62828}
+.big{font:800 132px/1.02 Montserrat;letter-spacing:.01em;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.mid{font:800 76px/1.1 Montserrat;letter-spacing:.02em}
+.sm{font:600 34px/1.35 Inter;color:#cfd6df}
+.yel{color:#ffd23f}.red{color:#ff4d4d}.org{color:#ff9f1c}.grn{color:#43d16b}.cy{color:#7fd3ff}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.card{position:absolute;background:#f4f1ea;color:#111;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+
+@font-face{font-family:Montserrat;src:url(assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter.ttf);font-weight:100 900}
+.pill{display:inline-block;font:800 30px Montserrat;padding:8px 18px;border-radius:6px;background:#0d0d0d;box-shadow:0 0 0 2px currentColor}
+.lab{position:absolute;font:800 34px Montserrat;text-align:center;white-space:nowrap}
+.labs{position:absolute;font:600 30px Inter;color:#cfd6df;text-align:center;white-space:nowrap}
+.stamp{position:absolute;border:8px solid #ff3d3d;color:#ff5252;font:800 64px Montserrat;padding:6px 26px;background:rgba(8,8,8,.75);transform:rotate(-8deg);opacity:0;white-space:nowrap}
+.stamp.g{border-color:#43d16b;color:#43d16b}.stamp.y{border-color:#ffd23f;color:#ffd23f}
+.photo{position:absolute;border:8px solid #f3ead8;box-shadow:0 30px 80px rgba(0,0,0,.7);object-fit:cover}
+.cr{position:absolute;font:500 15px Inter;color:#fffa;background:#0008;padding:3px 8px}
+</style>
+<div id="root" data-composition-id="S118" data-width="1920" data-height="1080">
+<div class="bgg" id="S118-bgg"></div><div class="gridl"></div><div class="sweep" id="S118-sweep"></div>
+<img class="photo" id="S118-pa" src="assets/real/liion_18650.jpg" style="left:220px;top:170px;width:560px;height:660px;opacity:0"><img class="photo" id="S118-pb" src="assets/real/catl_lfp.jpg" style="left:1140px;top:170px;width:560px;height:660px;opacity:0"><div class="lab" id="S118-la" style="left:150px;width:700px;top:860px;opacity:0">LiCoO₂ / NMC<div class="labs" style="position:static;color:#ffd23f;font-size:30px;font-weight:800;margin-top:8px">OXYGEN CAN ESCAPE ⚠</div></div><div class="lab" id="S118-lb" style="left:1070px;width:700px;top:860px;opacity:0">LiFePO₄ (LFP)<div class="labs" style="position:static;color:#7fd3ff;font-size:30px;font-weight:800;margin-top:8px">OXYGEN HELD TIGHT ✓</div></div><div class="big" id="S118-vs" style="position:absolute;left:810px;width:300px;text-align:center;top:410px;color:#ff4d4d;opacity:0">VS</div>
+<div class="vig"></div>
+
+</div>
+<script>
+(function(){
+const DUR=8.51;const F=f=>f*DUR;
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#S118-bgg',{x:-30,y:-10},{x:30,y:10,duration:DUR,ease:'none'},0);tl.fromTo('#S118-sweep',{x:0},{x:3200,duration:Math.min(DUR,6),ease:'power1.inOut'},F(.05));
+tl.fromTo('#S118-pa',{opacity:0,x:-120,rotate:-4},{opacity:1,x:0,rotate:-2,duration:.6,ease:'power3.out'},F(.03));tl.fromTo('#S118-pb',{opacity:0,x:120,rotate:4},{opacity:1,x:0,rotate:2,duration:.6,ease:'power3.out'},F(.08));tl.fromTo('#S118-vs',{opacity:0,scale:2},{opacity:1,scale:1,duration:.3,ease:'power4.in'},F(.18));tl.fromTo('#S118-la',{opacity:0,y:20},{opacity:1,y:0,duration:.4},F(.25));tl.fromTo('#S118-lb',{opacity:0,y:20},{opacity:1,y:0,duration:.4},F(.5));
+window.__timelines=window.__timelines||{};window.__timelines["S118"]=tl;
+})();
+</script>
+</template>

@@ -1,0 +1,98 @@
+<template>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+#root{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;font-family:Montserrat;color:#fff;
+ background:radial-gradient(ellipse at 30% 25%,#1d2a3c 0%,#0c121b 45%,#05070a 100%)}
+.bgg{position:absolute;inset:-60px;background:
+ radial-gradient(circle at 78% 70%,rgba(255,210,63,.10),transparent 42%),
+ radial-gradient(circle at 18% 80%,rgba(80,140,220,.12),transparent 45%);}
+.gridl{position:absolute;inset:0;opacity:.07;background-image:linear-gradient(rgba(255,255,255,.6) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.6) 1px,transparent 1px);background-size:96px 96px}
+.sweep{position:absolute;top:-200px;left:-900px;width:600px;height:1500px;transform:rotate(18deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent)}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 55%,rgba(0,0,0,.6))}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay}
+.src{position:absolute;right:36px;bottom:30px;background:rgba(0,0,0,.55);color:#ddd;font:500 17px Inter;padding:4px 10px;letter-spacing:.04em}
+.tag{display:inline-block;background:#0d0d0d;color:#fff;font:700 34px Montserrat;letter-spacing:.08em;padding:10px 22px;box-shadow:0 0 0 1.5px rgba(255,255,255,.55),0 12px 30px rgba(0,0,0,.5)}
+.tag.y{background:#ffd23f;color:#111;box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.tag.r{background:#d62828}
+.big{font:800 132px/1.02 Montserrat;letter-spacing:.01em;text-shadow:0 10px 40px rgba(0,0,0,.6)}
+.mid{font:800 76px/1.1 Montserrat;letter-spacing:.02em}
+.sm{font:600 34px/1.35 Inter;color:#cfd6df}
+.yel{color:#ffd23f}.red{color:#ff4d4d}.org{color:#ff9f1c}.grn{color:#43d16b}.cy{color:#7fd3ff}
+.ctr{position:absolute;left:0;right:0;text-align:center}
+.card{position:absolute;background:#f4f1ea;color:#111;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+
+@font-face{font-family:Montserrat;src:url(assets/fonts/Montserrat.ttf);font-weight:100 900}
+@font-face{font-family:Inter;src:url(assets/fonts/Inter.ttf);font-weight:100 900}
+.pill{display:inline-block;font:800 30px Montserrat;padding:8px 18px;border-radius:6px;background:#0d0d0d;box-shadow:0 0 0 2px currentColor}
+.lab{position:absolute;font:800 34px Montserrat;text-align:center;white-space:nowrap}
+.labs{position:absolute;font:600 30px Inter;color:#cfd6df;text-align:center;white-space:nowrap}
+.stamp{position:absolute;border:8px solid #ff3d3d;color:#ff5252;font:800 64px Montserrat;padding:6px 26px;background:rgba(8,8,8,.75);transform:rotate(-8deg);opacity:0;white-space:nowrap}
+.stamp.g{border-color:#43d16b;color:#43d16b}.stamp.y{border-color:#ffd23f;color:#ffd23f}
+.photo{position:absolute;border:8px solid #f3ead8;box-shadow:0 30px 80px rgba(0,0,0,.7);object-fit:cover}
+.cr{position:absolute;font:500 15px Inter;color:#fffa;background:#0008;padding:3px 8px}
+</style>
+<div id="root" data-composition-id="S087" data-width="1920" data-height="1080">
+<div class="bgg" id="S087-bgg"></div><div class="gridl"></div><div class="sweep" id="S087-sweep"></div>
+<div class="ctr" style="top:80px"><div class="tag y" id="S087-cap" style="opacity:0">YOSHINO · 1985</div></div>
+<svg id="S087-cell" width="1920" height="1080" style="position:absolute;left:0;top:0">
+ <defs><linearGradient id="S087-lq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b4a8a" stop-opacity=".55"/><stop offset="1" stop-color="#5b4a8a" stop-opacity=".85"/></linearGradient>
+ <filter id="S087-glow"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+ <rect id="S087-liq" x="520" y="470" width="880" height="390" fill="url(#S087-lq)"/>
+ <path d="M520 430 V860 H1400 V430" fill="none" stroke="#dfe7ef" stroke-width="6" opacity=".85"/>
+ <path id="S087-wire" d="M645.0 450 V250 H1275.0 V450" fill="none" stroke="#c9a46a" stroke-width="8" stroke-linejoin="round" opacity="0"/>
+ <rect id="S087-pl" x="600" y="450" width="90" height="370" rx="6" fill="#22262b" stroke="#000" stroke-width="3"/>
+ <rect id="S087-pr" x="1230" y="450" width="90" height="370" rx="6" fill="#2b4a8a" stroke="#000" stroke-width="3"/>
+ <rect id="S087-gl" x="690" y="450" width="0" height="370" fill="#f2f2f2" opacity=".9"/>
+ <rect id="S087-gr" x="1230" y="450" width="0" height="370" fill="#f2f2f2" opacity=".9"/>
+ <line id="S087-sep" x1="960" y1="460" x2="960" y2="850" stroke="#fff" stroke-width="6" stroke-dasharray="14 10" opacity="0"/>
+ <g id="S087-dots" data-layout-ignore></g><g id="S087-ions" data-layout-ignore></g>
+</svg>
+<div class="lab" id="S087-tl" style="left:385.0px;width:520px;top:880px;color:#fff;opacity:0">CARBON<div class="labs" style="position:static;margin-top:6px">REPLACES Li METAL</div></div>
+<div class="lab" id="S087-tr" style="left:1015.0px;width:520px;top:880px;color:#fff;opacity:0">LiCoO₂<div class="labs" style="position:static;margin-top:6px"></div></div>
+<div class="labs" style="left:520px;width:880px;top:790px;color:#fff;opacity:.85">ELECTROLYTE</div>
+<div class="stamp g" id="S087-stp" style="left:1380px;top:170px">NO Li METAL</div>
+<div class="vig"></div>
+
+</div>
+<script>
+(function(){
+const DUR=4.26;const F=f=>f*DUR;
+const tl=gsap.timeline({paused:true});
+tl.fromTo('#S087-bgg',{x:-30,y:-10},{x:30,y:10,duration:DUR,ease:'none'},0);tl.fromTo('#S087-sweep',{x:0},{x:3200,duration:Math.min(DUR,6),ease:'power1.inOut'},F(.05));
+tl.fromTo('#S087-cap',{opacity:0,y:-20},{opacity:1,y:0,duration:.5},F(.02));const C={"lx": 645.0, "rx": 1275.0, "Y0": 430, "Y1": 860, "pw": 90, "lxl": 600, "rxl": 1230, "wire": null, "wat": 0.25, "n": 9, "spd": 0.35, "ions": [], "grow": null, "liqfade": null};
+tl.fromTo('#S087-cell',{opacity:0},{opacity:1,duration:.5},F(.01));
+tl.fromTo('#S087-tl',{opacity:0,y:20},{opacity:1,y:0,duration:.4},F(.06));tl.fromTo('#S087-tr',{opacity:0,y:20},{opacity:1,y:0,duration:.4},F(.1));
+if(document.getElementById('S087-sep'))tl.to('#S087-sep',{opacity:.9,duration:.4},F(.12));
+if(document.getElementById('S087-blk'))tl.fromTo('#S087-blk',{opacity:0,scale:1.8},{opacity:1,scale:1,duration:.35,ease:'back.out(2)'},F(.35));
+if(C.wire){tl.to('#S087-wire',{opacity:1,duration:.4},F(C.wat)-.3);
+ if(document.getElementById('S087-dev')){tl.fromTo('#S087-dev',{opacity:0,scale:.5},{opacity:1,scale:1,duration:.4,ease:'back.out(2)'},F(C.wat)-.2);tl.fromTo('#S087-devl',{opacity:0},{opacity:1,duration:.3},F(C.wat));}}
+document.querySelectorAll('[id^=tg]').forEach(()=>{});
+tl.fromTo('#S087-stp',{opacity:0,scale:1.7},{opacity:1,scale:1,duration:.3,ease:'power4.in'},F(0.6));
+const NS='http://www.w3.org/2000/svg',W=document.getElementById('S087-wire'),WL=W.getTotalLength(),DG=document.getElementById('S087-dots'),IG=document.getElementById('S087-ions');
+const dots=[];for(let k=0;k<C.n;k++){const g=document.createElementNS(NS,'circle');g.setAttribute('r',11);g.setAttribute('fill','#S087-7fe9ff');g.setAttribute('filter','url(#S087-glow)');g.setAttribute('opacity',0);DG.appendChild(g);dots.push(g)}
+const ions=[];C.ions.forEach((o,q)=>{for(let k=0;k<(o.n||6);k++){const g=document.createElementNS(NS,'g');const r=o.r||20;
+ g.innerHTML=`<circle r="${r}" fill="${o.col}" stroke="#000" stroke-width="2"/><text y="${r*0.35}" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="${r*0.9}" fill="#111">${o.txt||''}</text>`;
+ g.setAttribute('opacity',0);IG.appendChild(g);ions.push({g,o,k,seed:(k*37+q*11)%17/17})}});
+function draw(t){
+ const p=t/DUR;
+ if(C.wire){const on=p>=C.wat;dots.forEach((d,k)=>{if(!on){d.setAttribute('opacity',0);return}
+  let u=((t-F(C.wat))*C.spd+k/C.n)%1;if(C.wire==='rl')u=1-u;const pt=W.getPointAtLength(u*WL);d.setAttribute('cx',pt.x);d.setAttribute('cy',pt.y);d.setAttribute('opacity',Math.min(1,(t-F(C.wat))*3))})}
+ ions.forEach(({g,o,k,seed})=>{const at=F(o.at||0);if(t<at){g.setAttribute('opacity',0);return}
+  const dt=t-at,sp=o.spd||.25,yy=C.Y0+90+(C.Y1-C.Y0-170)*((k+.5)/(o.n||6));let x,y,op=1;
+  if(o.dir==='float'){x=C.lxl+C.pw+30+(C.rxl-C.lxl-C.pw-60)*((seed+dt*0.03*(k%2?1:-1)+1)%1);y=yy+Math.sin(dt*1.3+k)*18}
+  else if(o.dir==='lr'||o.dir==='rl'){let u=Math.min(1,((dt*sp)+seed*.6)%(1.4));u=Math.min(1,u);const a=C.lxl+C.pw+25,b=C.rxl-25;x=o.dir==='lr'?a+(b-a)*u:b-(b-a)*u;y=yy+Math.sin(u*6+k)*10}
+  else if(o.dir==='outL'){const u=Math.min(1,dt*sp+seed*.2);x=C.lxl+C.pw+20+u*260*(0.6+seed);y=yy+u*(seed-.5)*240;op=1-u*0.85}
+  else if(o.dir==='up'){const u=((dt*sp)+seed)%1;x=C.rxl-28-seed*20;y=C.Y1-60-(C.Y1-C.Y0)*u*1.3;op=y<C.Y0+30?0:1}
+  else if(o.dir==='stickL'||o.dir==='stickR'){x=o.dir==='stickL'?C.lxl+C.pw+12:C.rxl-12;y=yy;op=Math.min(1,dt*2)}
+  g.setAttribute('transform',`translate(${x},${y})`);g.setAttribute('opacity',op)});
+ if(C.grow){const [a,b,f0,f1]=C.grow;const u=Math.max(0,Math.min(1,(p-f0)/(f1-f0)));const wv=a+(b-a)*u;
+  document.getElementById('S087-gl').setAttribute('width',wv);const gr=document.getElementById('S087-gr');gr.setAttribute('width',wv);gr.setAttribute('x',C.rxl-wv)}
+ if(C.liqfade){const [a,b,f0,f1]=C.liqfade;const u=Math.max(0,Math.min(1,(p-f0)/(f1-f0)));document.getElementById('S087-liq').setAttribute('opacity',a+(b-a)*u)}
+}
+const S0={t:0};tl.to(S0,{t:DUR,duration:DUR,ease:'none',onUpdate:()=>draw(S0.t)},0);draw(0);
+
+window.__timelines=window.__timelines||{};window.__timelines["S087"]=tl;
+})();
+</script>
+</template>
